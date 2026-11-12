@@ -1,0 +1,20 @@
+{
+  "title": "Add percentage discount codes",
+  "body": "Marketing wants PCT10, PCT25 and so on alongside the existing HALF code.",
+  "files": [
+    {
+      "filename": "src/pricing/discounts.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "patch": "@@ -30,4 +30,7 @@\n def apply_discount(total: int, code: str) -> int:\n     if code == \"HALF\":\n         return total // 2\n+    if code.startswith(\"PCT\"):\n+        percent = int(code.removeprefix(\"PCT\"))\n+        return total - (total * percent // 100)\n     return total\n"
+    },
+    {
+      "filename": "tests/test_discounts.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 0,
+      "patch": "@@ -12,6 +12,6 @@\n def test_half_discount():\n     assert apply_discount(100, \"HALF\") == 50\n \n \n def test_unknown_code_is_ignored():\n     assert apply_discount(100, \"NOPE\") == 100\n"
+    }
+  ]
+}

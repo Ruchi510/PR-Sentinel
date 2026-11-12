@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/booking/seats.py",
+    "line": 25,
+    "category": "logic",
+    "severity": "critical",
+    "note": "Check then act on shared state with no lock, so two callers can both reserve one seat."
+  }
+]

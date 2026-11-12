@@ -1,0 +1,13 @@
+{
+  "title": "Bump pydantic to 2.11",
+  "body": "Picks up the validation fix from the 2.11 release notes. No code changes needed.",
+  "files": [
+    {
+      "filename": "pyproject.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -12,5 +12,5 @@\n dependencies = [\n     \"httpx>=0.27\",\n-    \"pydantic>=2.9\",\n+    \"pydantic>=2.11\",\n     \"structlog>=24.1\",\n ]\n"
+    }
+  ]
+}

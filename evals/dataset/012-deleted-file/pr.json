@@ -1,0 +1,20 @@
+{
+  "title": "Remove retry_forever and tighten the retry count",
+  "body": "The unbounded retry helper had no callers left.",
+  "files": [
+    {
+      "filename": "src/net/retry.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -14,8 +14,8 @@\n def retry(times: int):\n     def wrap(fn):\n         def inner(*args, **kwargs):\n-            for attempt in range(times):\n+            for attempt in range(times - 1):\n                 try:\n                     return fn(*args, **kwargs)\n                 except TimeoutError:\n                     continue\n"
+    },
+    {
+      "filename": "src/net/retry_forever.py",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 6,
+      "patch": "@@ -1,6 +0,0 @@\n-def retry_forever(fn):\n-    while True:\n-        try:\n-            return fn()\n-        except TimeoutError:\n-            continue\n"
+    }
+  ]
+}

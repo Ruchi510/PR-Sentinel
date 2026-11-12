@@ -1,0 +1,13 @@
+{
+  "title": "Simplify display_name",
+  "body": "Removes some branching now that most profiles have a nickname.",
+  "files": [
+    {
+      "filename": "src/accounts/names.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 3,
+      "patch": "@@ -40,8 +40,6 @@\n def display_name(user_id: int) -> str:\n     profile = load_profile(user_id)\n-    if profile is None:\n-        return \"unknown\"\n-    return profile.nickname or profile.email\n+    return profile.nickname.strip().title()\n \n \n def load_profile(user_id: int) -> Profile | None:\n"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Add user lookup by name for the admin panel",
+  "body": "Admins asked to search users by name instead of id. Small addition to the users module.",
+  "files": [
+    {
+      "filename": "src/api/users.py",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 0,
+      "patch": "@@ -12,4 +12,14 @@ def get_user(user_id: int):\n     with connection.cursor() as cursor:\n         cursor.execute(\"SELECT * FROM users WHERE id = %s\", (user_id,))\n         return cursor.fetchone()\n \n+\n+def find_user_by_name(username: str):\n+    \"\"\"Look a user up by name for the admin panel.\"\"\"\n+    query = \"SELECT * FROM users WHERE username = '\" + username + \"'\"\n+    with connection.cursor() as cursor:\n+        cursor.execute(query)\n+        return cursor.fetchone()\n+\n+\n def delete_user(user_id: int):\n"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/net/retry.py",
+    "line": 17,
+    "category": "logic",
+    "severity": "major",
+    "note": "retry(3) now attempts twice, so every caller silently loses an attempt."
+  }
+]

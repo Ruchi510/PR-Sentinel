@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/accounts/names.py",
+    "line": 42,
+    "category": "logic",
+    "severity": "major",
+    "note": "load_profile returns None for a missing user, so this raises AttributeError."
+  }
+]

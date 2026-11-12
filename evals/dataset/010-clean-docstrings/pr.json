@@ -1,0 +1,13 @@
+{
+  "title": "Document the money conversion helpers",
+  "body": "Two docstrings, no behaviour change.",
+  "files": [
+    {
+      "filename": "src/money/units.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0,
+      "patch": "@@ -3,9 +3,11 @@\n from decimal import Decimal\n \n \n def to_minor_units(amount: Decimal) -> int:\n+    \"\"\"Convert a decimal amount to whole minor units, rounding half up.\"\"\"\n     return int((amount * 100).to_integral_value(rounding=ROUND_HALF_UP))\n \n \n def from_minor_units(units: int) -> Decimal:\n+    \"\"\"Convert whole minor units back to a decimal amount.\"\"\"\n     return Decimal(units) / 100\n"
+    }
+  ]
+}

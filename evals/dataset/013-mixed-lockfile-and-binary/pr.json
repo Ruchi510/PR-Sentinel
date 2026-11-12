@@ -1,0 +1,27 @@
+{
+  "title": "Allow nested upload paths",
+  "body": "Uploads need to keep their folder structure, plus a lockfile refresh and a new icon.",
+  "files": [
+    {
+      "filename": "src/uploads/paths.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 2,
+      "patch": "@@ -9,6 +9,5 @@\n def build_path(root: str, name: str) -> str:\n-    safe = os.path.basename(name)\n-    return os.path.join(root, safe)\n+    return os.path.join(root, name)\n \n \n def read_upload(root: str, name: str) -> bytes:\n"
+    },
+    {
+      "filename": "uv.lock",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -1,1 +1,1 @@\n-version = 1\n+version = 2\n"
+    },
+    {
+      "filename": "assets/icon.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "patch": null
+    }
+  ]
+}

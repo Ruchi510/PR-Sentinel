@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/api/users.py",
+    "line": 19,
+    "category": "security",
+    "severity": "critical",
+    "note": "The query is built by concatenating username, so any quote in the name changes the statement."
+  }
+]

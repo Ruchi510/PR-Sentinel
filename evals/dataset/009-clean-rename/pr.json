@@ -1,0 +1,13 @@
+{
+  "title": "Rename get_cfg to get_config",
+  "body": "The abbreviation was the only one left in this module.",
+  "files": [
+    {
+      "filename": "src/settings/loader.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "patch": "@@ -8,8 +8,8 @@\n from .store import Store\n \n \n-def get_cfg() -> Config:\n-    return Store().load()\n+def get_config() -> Config:\n+    return Store().load()\n \n \n class Config:\n"
+    }
+  ]
+}

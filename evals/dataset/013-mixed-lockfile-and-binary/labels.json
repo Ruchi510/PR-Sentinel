@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/uploads/paths.py",
+    "line": 10,
+    "category": "security",
+    "severity": "critical",
+    "note": "Dropping basename lets a name like ../../etc/passwd escape the upload root."
+  }
+]

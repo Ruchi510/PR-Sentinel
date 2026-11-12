@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/api/paging.py",
+    "line": 17,
+    "category": "logic",
+    "severity": "major",
+    "note": "The slice now overlaps the next page by one item, duplicating it across pages."
+  }
+]

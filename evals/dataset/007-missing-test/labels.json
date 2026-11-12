@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/pricing/discounts.py",
+    "line": 34,
+    "category": "tests",
+    "severity": "major",
+    "note": "The new percentage branch has no test, including no test for a percent above 100."
+  }
+]

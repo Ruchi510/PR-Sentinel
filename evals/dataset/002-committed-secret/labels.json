@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/billing/client.py",
+    "line": 5,
+    "category": "security",
+    "severity": "critical",
+    "note": "A live payments key committed to source. The value is synthetic and deliberately not in any provider's format, so it does not trip a real secret scanner."
+  }
+]

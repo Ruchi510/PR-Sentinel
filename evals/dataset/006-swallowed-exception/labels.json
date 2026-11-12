@@ -1,0 +1,9 @@
+[
+  {
+    "file": "src/sync/orders.py",
+    "line": 64,
+    "category": "logic",
+    "severity": "major",
+    "note": "A bare except that passes hides every failure, including bugs, with nothing logged."
+  }
+]

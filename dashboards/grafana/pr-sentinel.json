@@ -1,0 +1,242 @@
+{
+  "uid": "pr-sentinel",
+  "title": "PR Sentinel",
+  "description": "Review runs, findings, tool latency, and token spend.",
+  "tags": [
+    "pr-sentinel"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "refresh": "10s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Runs over time",
+      "description": "Runs counted at each point their status is known.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pr-sentinel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pr-sentinel-prometheus"
+          },
+          "expr": "sum by (status) (increase(runs_total[5m]))",
+          "legendFormat": "{{status}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "barchart",
+      "title": "Findings by severity",
+      "description": "Findings that survived filtering and were attached to a review.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pr-sentinel-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pr-sentinel-prometheus"
+          },
+          "expr": "sum by (severity) (findings_total)",
+          "legendFormat": "{{severity}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Tool call latency",
+      "description": "Time in MCP calls the graph makes deliberately. Reviewer file reads go through the LangChain adapter and appear in Langfuse instead.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pr-sentinel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pr-sentinel-prometheus"
+          },
+          "expr": "histogram_quantile(0.5, sum by (le, tool) (rate(tool_call_duration_seconds_bucket[5m])))",
+          "legendFormat": "p50 {{tool}}",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pr-sentinel-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le, tool) (rate(tool_call_duration_seconds_bucket[5m])))",
+          "legendFormat": "p95 {{tool}}",
+          "refId": "B"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Tokens per node",
+      "description": "Tokens the provider reported, split by the node that spent them.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pr-sentinel-prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pr-sentinel-prometheus"
+          },
+          "expr": "sum by (node, type) (increase(llm_tokens_total[5m]))",
+          "legendFormat": "{{node}} {{type}}",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Review duration",
+      "description": "Time from starting a review to the point it stopped for a person.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "pr-sentinel-prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "custom": {}
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pr-sentinel-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(run_duration_seconds_bucket[5m])))",
+          "legendFormat": "p95",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "pr-sentinel-prometheus"
+          },
+          "expr": "rate(run_duration_seconds_sum[5m]) / rate(run_duration_seconds_count[5m])",
+          "legendFormat": "mean",
+          "refId": "B"
+        }
+      ]
+    }
+  ]
+}

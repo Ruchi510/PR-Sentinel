@@ -1,0 +1,9 @@
+[
+  {
+    "file": "tests/test_mailer.py",
+    "line": 26,
+    "category": "tests",
+    "severity": "minor",
+    "note": "Asserting only that a mock was called passes even if the invoice goes to the wrong address."
+  }
+]

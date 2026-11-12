@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ run.pull_request }} | PR Sentinel{% endblock %}
+{% block content %}
+
+<h1>{{ run.pull_request }}</h1>
+<p>Run <span class="status">{{ run.run_id }}</span>, status <span class="status">{{ run.status }}</span>.</p>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if run.draft %}
+<h2>Review body</h2>
+<pre>{{ run.draft.body }}</pre>
+
+<h2>Inline comments ({{ run.draft.comments | length }})</h2>
+{% if run.draft.comments %}
+  {% for comment in run.draft.comments %}
+  <div class="comment">
+    <p class="anchor">{{ comment.path }}:{{ comment.line }}</p>
+    <pre>{{ comment.body }}</pre>
+  </div>
+  {% endfor %}
+{% else %}
+<p>None. This review is a summary only.</p>
+{% endif %}
+
+<h2>What was dropped</h2>
+{% if run.draft.dropped and run.draft.dropped.values() | select | list %}
+<table>
+  <tr><th>Reason</th><th>Findings</th></tr>
+  {% for reason, count in run.draft.dropped.items() %}{% if count %}
+  <tr><td>{{ reason }}</td><td>{{ count }}</td></tr>
+  {% endif %}{% endfor %}
+</table>
+{% else %}
+<p>Nothing was dropped. Every finding the reviewers raised is attached above.</p>
+{% endif %}
+{% else %}
+<p>This run has not produced a draft yet.</p>
+{% endif %}
+
+{% if run.reviewer_errors %}
+<h2>Reviewers that did not finish</h2>
+<ul>{% for problem in run.reviewer_errors %}<li>{{ problem }}</li>{% endfor %}</ul>
+{% endif %}
+
+{% if run.posted %}
+<h2>Posted</h2>
+<p><a href="{{ run.posted.html_url }}">Review {{ run.posted.id }} on GitHub</a></p>
+{% endif %}
+
+{% if run.is_awaiting_approval %}
+<h2>Decide</h2>
+<p>Approving posts this review to GitHub. Nothing has been posted yet.</p>
+<form method="post" action="/runs/{{ run.run_id }}/approve">
+  <button type="submit">Approve and post</button>
+</form>
+<form method="post" action="/runs/{{ run.run_id }}/reject">
+  <input type="text" name="reason" placeholder="Why not, for the run log">
+  <button type="submit">Reject</button>
+</form>
+{% endif %}
+
+{% endblock %}

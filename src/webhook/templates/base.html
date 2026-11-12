@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}PR Sentinel{% endblock %}</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.1rem; margin-top: 2rem; }
+    pre { background: #f5f5f5; padding: 0.75rem; overflow-x: auto; white-space: pre-wrap; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border-bottom: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; }
+    .status { font-family: ui-monospace, monospace; }
+    .error { background: #fdeaea; border-left: 4px solid #c00; padding: 0.75rem; }
+    .comment { border-left: 3px solid #ccc; padding-left: 0.75rem; margin: 1rem 0; }
+    .anchor { font-family: ui-monospace, monospace; font-size: 0.9rem; color: #555; }
+    form { display: inline; }
+    button { font: inherit; padding: 0.4rem 1rem; margin-right: 0.5rem; cursor: pointer; }
+    input[type=text] { font: inherit; padding: 0.35rem; width: 18rem; }
+  </style>
+</head>
+<body>
+  <p><a href="/runs">All runs</a></p>
+  {% block content %}{% endblock %}
+</body>
+</html>

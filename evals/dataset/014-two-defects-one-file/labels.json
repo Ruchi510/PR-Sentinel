@@ -1,0 +1,16 @@
+[
+  {
+    "file": "src/ranges/parse.py",
+    "line": 21,
+    "category": "logic",
+    "severity": "major",
+    "note": "Without maxsplit a negative low bound like -5-10 raises ValueError on unpacking."
+  },
+  {
+    "file": "src/ranges/parse.py",
+    "line": 35,
+    "category": "tests",
+    "severity": "nit",
+    "note": "The wording change is untested, and no test pins the description format."
+  }
+]

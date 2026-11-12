@@ -1,0 +1,13 @@
+{
+  "title": "Fix a page that looked one item short",
+  "body": "Users reported the last item on a page was missing.",
+  "files": [
+    {
+      "filename": "src/api/paging.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "patch": "@@ -15,6 +15,6 @@\n def page(items: list[str], number: int, size: int) -> list[str]:\n     start = number * size\n-    return items[start : start + size]\n+    return items[start : start + size + 1]\n \n \n def total_pages(items: list[str], size: int) -> int:\n"
+    }
+  ]
+}

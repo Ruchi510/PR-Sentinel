@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pr-sentinel": {
+      "command": "uv",
+      "args": ["run", "pr-sentinel-mcp"],
+      "env": {}
+    }
+  }
+}

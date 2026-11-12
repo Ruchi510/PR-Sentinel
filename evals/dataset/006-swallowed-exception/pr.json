@@ -1,0 +1,13 @@
+{
+  "title": "Keep syncing when one order fails",
+  "body": "One bad order used to abort the whole batch.",
+  "files": [
+    {
+      "filename": "src/sync/orders.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "patch": "@@ -58,6 +58,9 @@\n def sync_orders(orders: list[Order]) -> int:\n     synced = 0\n     for order in orders:\n-        remote.push(order)\n-        synced += 1\n+        try:\n+            remote.push(order)\n+            synced += 1\n+        except Exception:\n+            pass\n     return synced\n"
+    }
+  ]
+}

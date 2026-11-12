@@ -1,0 +1,13 @@
+{
+  "title": "Drop the reservation lock to reduce contention",
+  "body": "Profiling showed the lock was hot under load.",
+  "files": [
+    {
+      "filename": "src/booking/seats.py",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 6,
+      "patch": "@@ -22,9 +22,8 @@\n def reserve(seat_id: str, user_id: str) -> bool:\n-    with LOCK:\n-        if seat_id in TAKEN:\n-            return False\n-        TAKEN[seat_id] = user_id\n-        return True\n+    if seat_id in TAKEN:\n+        return False\n+    TAKEN[seat_id] = user_id\n+    return True\n \n \n def release(seat_id: str) -> None:\n"
+    }
+  ]
+}

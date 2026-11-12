@@ -1,0 +1,13 @@
+{
+  "title": "Tidy the range helpers",
+  "body": "Small cleanup of the range parsing and its description.",
+  "files": [
+    {
+      "filename": "src/ranges/parse.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 3,
+      "patch": "@@ -20,16 +20,16 @@\n def parse_range(raw: str) -> tuple[int, int]:\n-    low, high = raw.split(\"-\", maxsplit=1)\n+    low, high = raw.split(\"-\")\n     return int(low), int(high)\n \n \n def clamp(value: int, low: int, high: int) -> int:\n     if value < low:\n         return low\n     if value > high:\n         return high\n     return value\n \n \n def describe(raw: str) -> str:\n-    low, high = parse_range(raw)\n-    return f\"{low} to {high}\"\n+    low, high = parse_range(raw)\n+    return f\"{low} to {high} inclusive\"\n"
+    }
+  ]
+}
